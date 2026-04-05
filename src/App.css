@@ -1,0 +1,369 @@
+/* src/App.css */
+.app-container {
+  min-height: 100vh;
+  padding-left: 260px; /* Quan trọng: chừa chỗ cho sidebar bên trái */
+  padding-right: 0;    /* Bỏ padding bên phải cũ */
+  background-color: var(--bg-primary);
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+}
+ 
+.content-grid {
+  display: flex;       
+  flex-direction: column;
+  gap: 50px;           
+}
+
+.grid-column-left, .grid-column-right {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+@media (max-width: 900px) {
+  .app-container {
+    padding-left: 0; 
+  }
+  
+  .sidebar {
+    transform: translateX(-100%); 
+  }
+  
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+section {
+  scroll-margin-top: 20px;
+  margin-bottom: 60px;
+  padding-top: 20px; 
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s;
+}
+
+.modal-content {
+  background: var(--bg-secondary);
+  padding: 30px;
+  border-radius: 15px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  position: relative;
+  border: 1px solid var(--accent-color);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px; right: 15px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.chat-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.chat-toggle-btn {
+  width: 60px; height: 60px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.chat-toggle-btn:hover {
+  transform: scale(1.1);
+}
+
+.contact-window {
+  width: 320px;
+  background-color: var(--bg-secondary);
+  border-radius: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  overflow: hidden;
+  border: 1px solid #475569;
+  animation: slideUp 0.3s ease-out;
+}
+
+.contact-header {
+  background-color: var(--accent-color);
+  padding: 15px;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contact-form {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form label {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: -5px;
+}
+
+.contact-form input, 
+.contact-form textarea {
+  background-color: var(--bg-primary);
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 10px;
+  color: white;
+  font-family: inherit;
+  outline: none;
+  resize: vertical; 
+}
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+  border-color: var(--accent-color);
+}
+
+.send-btn {
+  margin-top: 10px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.2s;
+}
+
+.send-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.success-modal {
+  text-align: center;
+  border-top: 5px solid #22c55e; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: #22c55e;
+  margin-bottom: 10px;
+}
+
+.close-success-btn {
+  margin-top: 20px;
+  padding: 10px 30px;
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.close-success-btn:hover {
+  background-color: #16a34a;
+  transform: scale(1.05);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000; 
+  animation: fadeIn 0.3s;
+}
+
+.modal-content {
+  background: var(--bg-secondary);
+  padding: 30px;
+  border-radius: 15px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  position: relative;
+  border: 1px solid var(--accent-color);
+}
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #334155;
+}
+
+.setting-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.toggle-group {
+  display: flex;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.toggle-btn.active {
+  background: var(--accent-color);
+  color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.glass-card {
+  background: rgba(30, 41, 59, 0.7) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 16px !important;
+}
+
+.form-control:focus {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.25);
+}
+
+.bg-gradient-0 { background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); }
+.bg-gradient-1 { background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%); }
+.bg-gradient-2 { background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%); }
+.bg-gradient-3 { background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%); }
+
+.icon-box {
+  width: 45px;
+  height: 45px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.contact-window {
+  width: 350px !important;
+}
+
+.content-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+/* --- HIỆU ỨNG CÔNG NGHỆ CYBERPUNK --- */
+
+/* Thẻ Glass Card viền sáng nhẹ */
+.glass-card {
+  background: rgba(10, 15, 22, 0.7) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 230, 118, 0.15) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s ease;
+}
+
+/* Hiệu ứng di chuột vào thẻ Dự Án: Viền đổi sang màu Tím và phát sáng */
+.glass-card:hover {
+  border-color: rgba(181, 23, 158, 0.6) !important;
+  box-shadow: 0 0 20px rgba(181, 23, 158, 0.2);
+  transform: translateY(-5px);
+}
+
+/* Tiêu đề Section (Kỹ năng, Dự án) chuyển màu Xanh -> Tím */
+.section-heading {
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-left: none; /* Bỏ gạch dọc cũ */
+  position: relative;
+  padding-left: 0;
+  display: inline-block;
+}
+
+/* Form Input phát sáng viền khi gõ chữ */
+.form-control:focus {
+  background-color: rgba(0, 230, 118, 0.05);
+  color: var(--text-primary);
+  border-color: var(--accent-green);
+  box-shadow: 0 0 10px rgba(0, 230, 118, 0.25); 
+}
+
+/* --- THANH TIẾN ĐỘ KỸ NĂNG (Gradient Xanh sang Tím) --- */
+.bg-gradient-0 { background: linear-gradient(90deg, #00e676 0%, #1de9b6 100%); box-shadow: 0 0 8px rgba(0,230,118,0.5); }
+.bg-gradient-1 { background: linear-gradient(90deg, #1de9b6 0%, #00b0ff 100%); box-shadow: 0 0 8px rgba(29,233,182,0.5); }
+.bg-gradient-2 { background: linear-gradient(90deg, #00b0ff 0%, #b5179e 100%); box-shadow: 0 0 8px rgba(181,23,158,0.5); }
+.bg-gradient-3 { background: linear-gradient(90deg, #b5179e 0%, #7209b7 100%); box-shadow: 0 0 8px rgba(114,9,183,0.5); }
+
+/* Nút bấm (Button) hiệu ứng Glow */
+.btn {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+.btn:hover {
+  box-shadow: 0 0 15px rgba(0, 230, 118, 0.4);
+}

@@ -1,0 +1,14 @@
+/* Trạng thái mặc định (khi chưa cuộn tới): Thu nhỏ 80% và mờ đi */
+.scroll-zoom-element {
+  opacity: 0;
+  transform: scale(0.8); 
+  /* Hiệu ứng nảy lò xo mượt mà */
+  transition: opacity 0.6s ease-out, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: opacity, transform;
+}
+
+/* Trạng thái khi cuộn chuột tới: Phóng to về kích thước thật (100%) và rõ nét */
+.scroll-zoom-element.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}   

@@ -1,0 +1,165 @@
+.header-wrapper {
+  display: flex;
+  align-items: center;
+  /* Sử dụng biến màu nền phụ để thay đổi theo giao diện */
+  background-color: var(--bg-secondary); 
+  padding: 40px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease; /* Hiệu ứng chuyển màu mượt mà */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Xóa bỏ lớp phủ background cũ nếu nó làm sai màu ở chế độ sáng */
+.header-wrapper::before {
+  display: none; 
+}
+
+.image-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+ border: 3px solid transparent;
+  background: linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
+              linear-gradient(135deg, var(--accent-green), var(--accent-purple)) border-box;
+  box-shadow: 0 0 25px rgba(0, 230, 118, 0.3);
+  margin-right: 40px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  flex-shrink: 0;
+  background-color: var(--bg-primary);
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.image-container:hover .image-overlay {
+  opacity: 1;
+}
+
+.info-container {
+  flex: 1;
+  z-index: 1;
+}
+
+.name {
+  margin: 0; 
+  font-size: 2.8rem; 
+  letter-spacing: 2px; 
+  font-weight: 900;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(0, 230, 118, 0.2);
+}
+
+/* --- HIỆU ỨNG CHỮ GÕ TERMINAL --- */
+.terminal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  background: rgba(0, 0, 0, 0.5); /* Nền đen mờ phía sau chữ */
+  padding: 8px 15px;
+  border-radius: 6px;
+  border-left: 3px solid var(--accent-green); /* Gạch dọc xanh lá */
+  width: fit-content;
+}
+
+.prompt-icon {
+  color: var(--accent-purple); /* Dấu > màu tím neon */
+  font-weight: 900;
+  font-family: monospace;
+  font-size: 1.2rem;
+  text-shadow: 0 0 10px var(--accent-purple);
+}
+
+.typing-text {
+  color: var(--accent-green); /* Chữ đang gõ màu xanh neon */
+  font-size: 1.15rem;
+  font-weight: 500;
+  font-family: 'Courier New', Courier, monospace; /* Font chữ kiểu code */
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(0, 230, 118, 0.4); /* Phát sáng nhẹ */
+}
+
+/* Con trỏ nhấp nháy (tự động sinh ra từ thư viện) */
+.typing-text::after {
+  content: '|';
+  color: var(--accent-green);
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.contact-card {
+  /* Dùng màu nền mờ nhẹ để phù hợp cả 2 chế độ */
+  background-color: rgba(128, 128, 128, 0.1); 
+  padding: 20px;
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  z-index: 1;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  
+  /* --- QUAN TRỌNG: Chữ thông tin liên hệ cũng đổi màu --- */
+  color: var(--text-primary); 
+  opacity: 0.9;
+}
+
+.contact-item svg {
+  color: var(--accent-color);
+}
+
+/* Responsive cho điện thoại */
+@media (max-width: 768px) {
+  .header-wrapper {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+    gap: 20px;
+  }
+  
+  .image-container {
+    margin-right: 0;
+    width: 120px;
+    height: 120px;
+  }
+  
+  .contact-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}

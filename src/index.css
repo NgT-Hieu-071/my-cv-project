@@ -1,0 +1,84 @@
+html {
+  font-size: 80%; 
+}
+:root {
+  /* --- HỆ MÀU CYBERPUNK (Đen - Xanh Lá - Tím) --- */
+  --bg-primary: #050505;       /* Nền đen sâu thẳm */
+  --bg-secondary: #0a0f16;     /* Nền các khối Card (Xanh đen cực tối) */
+  --text-primary: #ffffff;     /* Chữ màu trắng tinh */
+  --text-secondary: #8b9bb4;   /* Chữ phụ màu xám ám xanh */
+  
+  /* Màu công nghệ phát sáng */
+  --accent-green: #00e676;     /* Xanh lá Neon */
+  --accent-purple: #b5179e;    /* Tím Neon */
+  --accent-color: var(--accent-green); /* Lấy xanh lá làm chủ đạo cho các icon/nút */
+}
+
+/* Giao diện sáng (nếu bạn vẫn muốn giữ nút chuyển đổi) */
+[data-theme="light"] {
+  --bg-primary: #f0fdf4;
+  --bg-secondary: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-green: #16a34a;
+  --accent-purple: #9333ea;
+  --accent-color: var(--accent-green);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--text-primary);
+  min-height: 100vh;
+  
+  /* NỀN CÔNG NGHỆ: Màu đen làm nền, ánh sáng Xanh/Tím phát ra từ 2 góc */
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(circle at 15% 10%, rgba(0, 230, 118, 0.08), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(181, 23, 158, 0.08), transparent 30%);
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="light"] body {
+  background-image: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Hiệu ứng xuất hiện nhẹ nhàng */
+.fade-in {
+  animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* --- THANH CUỘN CYBERPUNK --- */
+::-webkit-scrollbar {
+  width: 8px; /* Làm cho thanh cuộn thanh mảnh hơn */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary); /* Nền đen tệp với web */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-green); /* Con lăn màu xanh neon */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-purple); /* Di chuột vào đổi sang màu tím */
+  box-shadow: 0 0 10px var(--accent-purple);
+}
+
+::selection {
+  background: var(--accent-purple); /* Nền màu tím */
+  color: #ffffff; /* Chữ màu trắng */
+  text-shadow: none; /* Tắt phát sáng để dễ đọc khi đang bôi đen */
+}

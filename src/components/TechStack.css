@@ -1,0 +1,49 @@
+.tech-section {
+  margin-top: 50px;
+  background-color: var(--bg-secondary);
+  padding: 40px;
+  border-radius: 20px;
+}
+
+.section-title {
+  color: var(--accent-color);
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); /* Tự động chia cột */
+  gap: 20px;
+}
+
+.tech-card {
+  background-color: var(--bg-primary);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 20px 10px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.tech-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+}
+
+.tech-icon {
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+}
+
+.tech-name {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
